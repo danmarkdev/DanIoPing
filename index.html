@@ -79,12 +79,17 @@
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .terminal-wrapper {
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .console-header {
@@ -182,6 +187,7 @@
       gap: clamp(0.6rem, 1.5vw, 1rem);
       align-items: start;
       width: 100%;
+      margin-bottom: 1.25rem;
     }
 
     .left-info-panel {
@@ -515,7 +521,7 @@
     }
 
     footer {
-      margin-top: 1.25rem;
+      margin-top: auto;
       text-align: center;
       font-size: 0.625rem;
       letter-spacing: 0.06em;
