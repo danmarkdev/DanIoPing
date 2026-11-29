@@ -1,16 +1,1 @@
-[
-  {
-    "id": 1,
-    "timestamp": "2026-11-29T13:09:43.227Z",
-    "status": 401,
-    "latencyMs": 340,
-    "result": "FAIL"
-  },
-  {
-    "id": 2,
-    "timestamp": "2026-11-29T13:19:03.787Z",
-    "status": 200,
-    "latencyMs": 1113,
-    "result": "PASS"
-  }
-]
+
