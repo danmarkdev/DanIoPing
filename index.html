@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DanIoPing // Service Console Log</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#f4f4f1;--panel:#fff;--line:#d4d4ce;--text:#16181a;--dim:#7a7e82;--bad:#c62828;--accent:#111;--accent-text:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--panel:#0b0b0b;--line:#222;--text:#ececec;--dim:#777;--bad:#ff5c5c;--accent:#fff;--accent-text:#000}}
+:root[data-theme="dark"]{--bg:#050505;--panel:#0b0b0b;--line:#222;--text:#ececec;--dim:#777;--bad:#ff5c5c;--accent:#fff;--accent-text:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:12px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 28px}
+.box{background:var(--panel);border:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;margin-bottom:16px}
+.head h1{margin:0;font-size:16px;font-weight:800;letter-spacing:.03em}
+.head .t{font-size:11px;color:var(--dim);margin-top:2px}.head .t u{color:var(--text)}
+.status{background:var(--accent);color:var(--accent-text);font-weight:800;padding:5px 14px;font-size:11px;display:inline-flex;align-items:center;gap:8px}
+.status.bad{background:var(--bad);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent-text);animation:blink 1.4s infinite}
+.status.bad .dot{background:#fff}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.side{padding:16px}
+.side h2{font-size:11px;font-weight:800;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+.side p{margin:0 0 10px;color:var(--dim);font-size:11px}.side p b,.side li b{color:var(--text)}
+.side ul{list-style:none;margin:0 0 14px;padding:0}
+.side li{color:var(--dim);font-size:11px;margin-bottom:8px}
+.side li:before{content:"> ";color:var(--text);font-weight:800}
+.meta{border:1px solid var(--line);padding:10px 12px;margin-bottom:12px}
+.meta .h{font-size:10px;color:var(--dim);margin-bottom:6px}
+.meta div.r{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}.meta div.r b{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);padding:2px 8px;font-size:10px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:12px 14px}
+.stat .k{font-size:10px;color:var(--dim)}
+.stat .v{font-size:24px;font-weight:800;margin:2px 0}
+.stat .s{font-size:10px;color:var(--dim);opacity:.8}
+.stat .v.sm{font-size:13px;line-height:1.5;margin:6px 0}
+.log .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.log .bar b{font-size:11px;letter-spacing:.03em}
+.tools{display:flex;gap:8px}
+input,button{font:inherit;font-size:10px;color:var(--text);background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:0}
+button{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:800;cursor:pointer}
+.scroll{overflow:auto;max-height:430px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11px}
+th{color:var(--dim);font-size:10px;font-weight:600;position:sticky;top:0;background:var(--panel)}
+td.d{color:var(--dim)}
+.tag{border:1px solid var(--text);padding:0 8px;font-size:10px;font-weight:800}
+td.fail,td.fail .tag{color:var(--bad);border-color:var(--bad)}
+.foot{border-top:1px dashed var(--line);margin-top:22px;padding-top:14px;text-align:center;font-size:9px;letter-spacing:.06em;color:var(--dim)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="box head">
+    <div>
+      <h1>&gt;_ SERVICE CONSOLE LOG</h1>
+      <div class="t">TARGET: <u>Supabase Cloud DB</u> (Daily Ping) | TZ: MANILA (PST)</div>
+    </div>
+    <div class="status" id="badge"><span class="dot"></span><span id="state">[ONLINE]</span></div>
+  </div>
+
+  <div class="layout">
+    <aside class="box side">
+      <h2>&gt;_ ABOUT DANIOPING</h2>
+      <p><b>DanIoPing</b> is an automated cloud sentinel built to keep the <b>Supabase Cloud Database</b> behind the <b>Dan.Dev Portfolio</b> awake and healthy.</p>
+      <ul>
+        <li><b>Cloud DB Keep-Alive:</b> runs scheduled PostgREST queries against PostgreSQL to keep the server active.</li>
+        <li><b>Feedback Integration:</b> protects the Community Feedback section from going offline.</li>
+        <li><b>Zero-Dormancy Safeguard:</b> prevents Supabase’s 7-day inactivity pause.</li>
+        <li><b>Telemetry Verification:</b> records latency and HTTP status for every check.</li>
+      </ul>
+      <div class="meta">
+        <div class="h">[SYSTEM_METADATA]</div>
+        <div class="r"><span>RUNTIME:</span><b>Node.js 20 Engine</b></div>
+        <div class="r"><span>DATABASE:</span><b>Supabase Cloud</b></div>
+        <div class="r"><span>TARGET:</span><b>Dan.Dev Portfolio</b></div>
+        <div class="r"><span>SCHEDULE:</span><b>Daily (Every 24h)</b></div>
+      </div>
+      <div class="meta">
+        <div class="h">[TECH_STACK]</div>
+        <div class="tags"><span>Node.js</span><span>Supabase</span><span>PostgreSQL</span><span>GitHub Actions</span><span>PostgREST</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="stats">
+        <div class="box stat"><div class="k">[EXECUTIONS]</div><div class="v" id="total">–</div><div class="s">Recorded pings</div></div>
+        <div class="box stat"><div class="k">[AVAILABILITY]</div><div class="v" id="up">–</div><div class="s">HTTP 2xx Uptime</div></div>
+        <div class="box stat"><div class="k">[AVG_LATENCY]</div><div class="v" id="avg">–</div><div class="s">Response benchmark</div></div>
+        <div class="box stat"><div class="k">[LAST_CHECK]</div><div class="v sm" id="last">–</div><div class="s" id="lastS"></div></div>
+      </div>
+
+      <div class="box log">
+        <div class="bar">
+          <b>[SYS.LOG] // REQUEST HISTORY (PST)<span id="mode" style="color:var(--dim)"></span></b>
+          <div class="tools"><input id="q" placeholder="Filter query..."><button id="refresh">[REFRESH]</button></div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>#</th><th>TIMESTAMP (ASIA/MANILA PST)</th><th>TARGET SERVICE</th><th>HTTP STATUS</th><th>LATENCY</th><th>RESULT</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="foot">DANIOPING CLOUD TELEMETRY • AUTOMATED VIA GITHUB ACTIONS • NODE ENGINE</div>
+</div>
+
+<script>
+var data=[],demo=false;
+function makeDemo(){
+  var out=[],s=11,now=new Date('2026-11-29T06:54:42Z').getTime();
+  function r(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=1;i<=105;i++){
+    out.push({id:i,timestamp:new Date(now-(105-i)*864e5+(r()-.5)*72e5).toISOString(),status:200,latencyMs:Math.round(1050+r()*500),result:'PASS'});
+  }
+  out[104].latencyMs=1200;
+  return out;
+}
+function fmt(iso){
+  try{return new Date(iso).toLocaleString('en-US',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' PST'}catch(e){return iso}
+}
+function pad(n){return '#'+String(n).padStart(3,'0')}
+function load(){
+  return fetch('pings.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(j){if(!Array.isArray(j)||!j.length)throw 0;data=j;demo=false})
+  .catch(function(){data=makeDemo();demo=true});
+}
+function render(){
+  var ok=data.filter(function(d){return d.result==='PASS'});
+  var avg=ok.length?Math.round(ok.reduce(function(a,d){return a+d.latencyMs},0)/ok.length):0;
+  var last=data[data.length-1];
+  document.getElementById('total').textContent=data.length;
+  document.getElementById('up').textContent=(ok.length/data.length*100).toFixed(1)+'%';
+  document.getElementById('avg').textContent=avg+' MS';
+  document.getElementById('last').textContent=fmt(last.timestamp);
+  document.getElementById('lastS').textContent='['+(last.result==='PASS'?'STATUS_OK':'STATUS_FAIL')+'] ('+last.latencyMs+'ms)';
+  document.getElementById('state').textContent=last.result==='PASS'?'[ONLINE]':'[DEGRADED]';
+  document.getElementById('badge').className='status'+(last.result==='PASS'?'':' bad');
+  document.getElementById('mode').textContent=demo?' · DEMO DATA':'';
+  rows();
+}
+function rows(){
+  var q=document.getElementById('q').value.toLowerCase();
+  var list=data.slice().reverse().filter(function(d){
+    return !q||(pad(d.id)+' '+d.result+' '+fmt(d.timestamp)+' '+d.status).toLowerCase().indexOf(q)>-1});
+  document.getElementById('rows').innerHTML=list.map(function(d){
+    var good=d.result==='PASS';
+    return '<tr><td class="d">'+pad(d.id)+'</td><td>'+fmt(d.timestamp)+'</td><td class="d">Supabase Cloud Database</td><td><span class="tag">[ '+d.status+' '+(good?'OK':'ERR')+' ]</span></td><td class="d">'+d.latencyMs+' ms</td><td class="'+(good?'':'fail')+'"><b>'+d.result+'</b></td></tr>'}).join('');
+}
+document.getElementById('q').addEventListener('input',rows);
+document.getElementById('refresh').addEventListener('click',function(){load().then(render)});
+load().then(render);
+
+</script>
+</body>
+</html>
