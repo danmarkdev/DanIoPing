@@ -1,35 +1,14 @@
-name: DanIoPing Keep-Alive
-
-on:
-  schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch:        
-
-permissions:
-  contents: write            
-
-jobs:
-  ping:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Ping Supabase
-        run: node ping.js --force
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-          SUPABASE_TABLE: ${{ secrets.SUPABASE_TABLE }}
-
-      - name: Commit audit log
-        if: always()
-        run: |
-          git config user.name "danioping-bot"
-          git config user.email "danioping-bot@users.noreply.github.com"
-          git add pings.json
-          git diff --staged --quiet || git commit -m "chore: update ping log [skip ci]"
-          git push
+{
+  "name": "danioping",
+  "version": "1.0.0",
+  "description": "DanIoPing: zero-dependency keep-alive daemon for Supabase (PostgREST) free-tier databases",
+  "type": "module",
+  "main": "ping.js",
+  "scripts": {
+    "ping": "node ping.js",
+    "loop": "node ping.js --loop",
+    "force": "node ping.js --force"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
