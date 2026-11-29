@@ -2,11 +2,11 @@ name: DanIoPing Keep-Alive
 
 on:
   schedule:
-    - cron: '0 0 * * *' 
-  workflow_dispatch:          
+    - cron: '0 0 * * *'  
+  workflow_dispatch:         
 
 permissions:
-  contents: write            
+  contents: write             
 
 jobs:
   ping:
