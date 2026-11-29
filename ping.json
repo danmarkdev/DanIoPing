@@ -1,0 +1,14 @@
+{
+  "name": "danioping",
+  "version": "1.0.0",
+  "description": "DanIoPing: zero-dependency keep-alive daemon for Supabase (PostgREST) free-tier databases",
+  "type": "module",
+  "main": "ping.js",
+  "scripts": {
+    "ping": "node ping.js",
+    "loop": "node ping.js --loop",
+    "force": "node ping.js --force"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
