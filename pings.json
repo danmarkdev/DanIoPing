@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-11-30T04:58:04.007Z",
+    "status": 200,
+    "latencyMs": 1228,
+    "result": "PASS"
+  }
+]
