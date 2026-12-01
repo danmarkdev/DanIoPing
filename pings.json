@@ -12,5 +12,12 @@
     "status": 200,
     "latencyMs": 1302,
     "result": "PASS"
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-12-01T13:01:23.327Z",
+    "status": 200,
+    "latencyMs": 989,
+    "result": "PASS"
   }
 ]
