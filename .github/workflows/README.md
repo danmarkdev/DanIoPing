@@ -20,20 +20,6 @@ Supabase pauses free-tier projects after a period of inactivity. DanIoPing sends
 - Dashboard with availability, average latency, search, and request history
 - No npm packages needed
 
-## Setup
-
-1. Fork or clone this repository.
-2. Go to **Settings → Secrets and variables → Actions** and add:
-
-| Secret | Required | Description |
-|---|---|---|
-| `SUPABASE_URL` | Yes | Your project URL |
-| `SUPABASE_ANON_KEY` | Yes | Your anon (public) key. Never use the service role key. |
-| `SUPABASE_TABLE` | No | Table to query (default: `feedback`). It needs an `id` column. |
-
-3. Run **DanIoPing Keep-Alive** from the **Actions** tab to test it.
-4. For the dashboard, enable **GitHub Pages** under **Settings → Pages**.
-
 ## Run Locally
 
 Requires Node.js 18 or higher. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` as environment variables first.
